@@ -2,130 +2,68 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#111111">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101114">
+<meta name="description" content="MyTube에서 영상과 채널을 찾아보세요.">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png">
+<link rel="icon" href="icon-192.png">
 <title>MyTube</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#101010;color:#fff;font-family:system-ui,sans-serif}
-header{padding:18px 20px;border-bottom:1px solid #333;font-size:26px;font-weight:850}header b{color:#ff3030}
-main{max-width:850px;margin:24px auto;padding:0 16px}.panel{background:#1d1d1d;border:1px solid #333;border-radius:16px;padding:16px}
-h1{font-size:20px}.controls{display:flex;gap:8px}input{flex:1;min-width:0;padding:13px;background:#101010;color:white;border:1px solid #555;border-radius:10px;font-size:15px}
-button{background:#ff3030;color:white;border:0;border-radius:10px;padding:12px 18px;font-weight:bold;font-size:15px}
-.player{aspect-ratio:16/9;margin-top:16px;background:#000;border-radius:12px;overflow:hidden;display:grid;place-items:center;color:#aaa;text-align:center}
-#player, #player iframe{width:100%;height:100%}small{display:block;color:#aaa;line-height:1.5;margin-top:14px}
-#status{color:#aaa;margin-top:10px;font-size:13px}
-@media(max-width:520px){.controls{flex-direction:column}}
+:root{color-scheme:dark;--bg:#101114;--panel:#1b1d22;--muted:#a5a7b0;--line:#30323a;--red:#ff3857;--blue:#9aa7ff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f7f7fa;font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}button,input{font:inherit}button{color:inherit;cursor:pointer}header{height:64px;position:sticky;top:0;z-index:4;display:flex;align-items:center;justify-content:space-between;padding:0 max(18px,calc((100vw - 1080px)/2));background:#101114ed;border-bottom:1px solid #ffffff12;backdrop-filter:blur(16px)}.brand{border:0;background:none;padding:0;font-weight:900;font-size:23px;letter-spacing:-1px}.brand span{color:var(--red)}.head-actions{display:flex;gap:8px}.icon-button,.chip,.action{border:1px solid var(--line);background:#1b1d22;border-radius:12px;padding:9px 13px}.icon-button{font-size:18px}.layout{max-width:1080px;margin:auto;padding:22px 18px 104px}h1{font-size:24px;margin:5px 0 18px;letter-spacing:-.5px}h2{font-size:18px;margin:24px 0 12px}.searchbar{display:flex;gap:8px;margin-bottom:22px}.searchbar input,.setting-input{flex:1;min-width:0;background:#191a1f;border:1px solid #393b43;border-radius:13px;padding:13px 15px;color:white;outline:none}.searchbar input:focus,.setting-input:focus{border-color:#818cf8}.primary{background:var(--red);border:0;border-radius:12px;padding:12px 18px;font-weight:750}.chips{display:flex;gap:8px;overflow:auto;padding-bottom:6px}.chip{white-space:nowrap;padding:8px 14px}.chip.active{background:#f2f2f5;color:#16171a;border-color:#f2f2f5}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 16px}.video-card{min-width:0;cursor:pointer}.thumb{width:100%;aspect-ratio:16/9;object-fit:cover;background:#24262d;border-radius:15px;display:block}.video-title{font-weight:700;line-height:1.35;margin:10px 0 4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.meta{color:var(--muted);font-size:13px}.channel-line{display:flex;align-items:center;gap:10px;margin-top:10px}.avatar{width:34px;height:34px;object-fit:cover;border-radius:50%;background:#32343b}.empty,.notice,.surface{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;color:var(--muted)}.empty{grid-column:1/-1;text-align:center;padding:35px 18px}.notice{margin:14px 0;padding:12px 14px;font-size:13px}.surface{color:#f7f7fa}.player-wrap{max-width:880px;margin:0 auto}.player{aspect-ratio:16/9;background:#000;border-radius:16px;overflow:hidden}.player iframe{width:100%;height:100%;border:0}.now-title{font-size:20px;font-weight:750;margin:16px 0 5px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.channel-head{display:flex;gap:16px;align-items:center;margin:20px 0}.channel-head img{width:76px;height:76px;border-radius:50%;object-fit:cover}.tabbar{position:fixed;z-index:5;bottom:0;left:0;right:0;padding:8px max(10px,calc((100vw - 620px)/2)) calc(8px + env(safe-area-inset-bottom));background:#141519f5;border-top:1px solid #ffffff16;display:grid;grid-template-columns:repeat(4,1fr);backdrop-filter:blur(18px)}.tab{border:0;background:transparent;color:#aaaeb9;padding:6px 2px;font-size:12px;display:grid;justify-items:center;gap:2px}.tab span:first-child{font-size:21px}.tab.active{color:#fff}.tab.active span:first-child{color:var(--red)}.shorts-shell{height:min(72vh,740px);max-width:410px;margin:0 auto;position:relative;background:#000;border-radius:18px;overflow:hidden}.shorts-shell iframe{height:100%;width:100%;border:0}.shorts-actions{display:flex;justify-content:center;gap:10px;margin:14px}.setting-row{margin:16px 0}.setting-row label{display:block;font-weight:700;margin-bottom:7px}.setting-input{width:100%}.small{font-size:13px;color:var(--muted)}.hidden{display:none!important}.back{margin:0 0 14px}.status{color:var(--muted);font-size:13px;margin:10px 0}.list{display:grid;gap:12px}.history-item{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center}.history-item img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}.history-item .video-title{margin:0 0 5px}.danger{color:#ff9cac}
+.head-actions{position:relative}.install-menu{position:absolute;right:0;top:calc(100% + 10px);z-index:8;width:min(290px,calc(100vw - 28px));padding:8px;background:#202127;border:1px solid #3a3c45;border-radius:14px;box-shadow:0 12px 32px #0008}.install-menu button{display:block;width:100%;text-align:left;background:transparent;border:0;border-radius:9px;padding:12px;font-weight:650}.install-menu button:hover{background:#ffffff12}.install-help{margin:5px 10px 8px;color:var(--muted);font-size:12px;line-height:1.45}
+.tabbar{grid-template-columns:repeat(3,1fr)}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.layout{padding:16px 13px 100px}header{height:58px;padding:0 14px}.thumb{border-radius:12px}.searchbar{gap:6px}.searchbar .primary{padding:11px 13px}}
+@media(max-width:420px){.grid{grid-template-columns:1fr}.video-card{display:grid;grid-template-columns:42% 1fr;column-gap:11px;align-items:start}.video-card .thumb{grid-row:span 2}.video-card .video-title{margin:2px 0 4px}.video-card .meta{font-size:12px}.channel-line{grid-column:2;margin-top:4px}.channel-line .avatar{width:24px;height:24px}.channel-head img{width:60px;height:60px}}
 </style>
 </head>
 <body>
-<header>My<b>Tube</b></header>
-<main><section class="panel">
-<h1>유튜브 영상 재생</h1>
-<div class="controls">
-<input id="url" placeholder="유튜브 영상 링크를 붙여넣으세요">
-<button id="play">재생</button>
-</div>
-<div class="player" id="player">유튜브 링크를 붙여넣고 재생을 누르세요</div>
-<div id="status">잠금화면 미디어 컨트롤을 지원하는 브라우저에서는 재생·일시정지 버튼을 표시하도록 설정되어 있습니다.</div>
-<small>유튜브 공식 플레이어를 사용합니다. 잠금화면 컨트롤과 백그라운드 재생은 Android·Chrome·YouTube의 지원 여부에 따라 달라지며 보장되지 않습니다. 유튜브가 백그라운드 재생을 막으면 이 앱에서 제한을 해제할 수 없습니다.</small>
-</section></main>
+<header><button class="brand" data-home>My<span>Tube</span></button><div class="head-actions"><button class="icon-button" aria-label="검색" data-search>⌕</button><button class="icon-button" aria-label="설치 메뉴" aria-expanded="false" data-install-toggle>⋯</button><div class="install-menu hidden" id="installMenu" role="menu"><button type="button" id="installApp" role="menuitem">마이튜브 설치</button><p class="install-help" id="installHelp">홈 화면에 앱처럼 추가할 수 있어요.</p></div></div></header>
+<main class="layout" id="app"></main>
+<nav class="tabbar" aria-label="주요 메뉴"><button class="tab active" data-tab="home"><span>⌂</span><span>홈</span></button><button class="tab" data-tab="shorts"><span>▯</span><span>쇼츠</span></button><button class="tab" data-tab="my-account"><span>◉</span><span>내 계정</span></button></nav>
 <script>
-const input=document.querySelector('#url');
-const playerBox=document.querySelector('#player');
-const statusBox=document.querySelector('#status');
-let ytPlayer=null, currentId=null, currentTitle='MyTube 영상', playerReady=false;
-
-function getVideoId(value){
- value=value.trim();
- if(/^[A-Za-z0-9_-]{11}$/.test(value))return value;
- try{
-  const u=new URL(value),host=u.hostname.replace(/^www\./,'').toLowerCase();
-  if(host==='youtu.be')return u.pathname.split('/').filter(Boolean)[0]||null;
-  if(['youtube.com','m.youtube.com','music.youtube.com'].includes(host)){
-   if(u.pathname==='/watch')return u.searchParams.get('v');
-   const p=u.pathname.split('/').filter(Boolean);
-   if(['embed','shorts','live'].includes(p[0]))return p[1]||null;
-  }
- }catch(e){}
- return null;
-}
-function setMediaSession(){
- if(!('mediaSession' in navigator))return;
- try{
-  navigator.mediaSession.metadata=new MediaMetadata({
-   title:currentTitle,artist:'MyTube',album:'YouTube 영상',
-   artwork:[{src:'icons/icon-192.png',sizes:'192x192',type:'image/png'},
-            {src:'icons/icon-512.png',sizes:'512x512',type:'image/png'}]
-  });
-  navigator.mediaSession.setActionHandler('play',()=>{if(ytPlayer)ytPlayer.playVideo()});
-  navigator.mediaSession.setActionHandler('pause',()=>{if(ytPlayer)ytPlayer.pauseVideo()});
-  navigator.mediaSession.setActionHandler('stop',()=>{if(ytPlayer)ytPlayer.pauseVideo()});
- }catch(e){}
-}
-function clearMediaSession(){
- if(!('mediaSession' in navigator))return;
- try{
-  navigator.mediaSession.playbackState='none';
-  navigator.mediaSession.setActionHandler('play',null);
-  navigator.mediaSession.setActionHandler('pause',null);
-  navigator.mediaSession.setActionHandler('stop',null);
- }catch(e){}
-}
-function onPlayerState(event){
- if(!('mediaSession' in navigator))return;
- try{
-  if(event.data===YT.PlayerState.PLAYING){
-   navigator.mediaSession.playbackState='playing';
-   setMediaSession();
-  }else if(event.data===YT.PlayerState.PAUSED){
-   navigator.mediaSession.playbackState='paused';
-  }else if(event.data===YT.PlayerState.ENDED){
-   navigator.mediaSession.playbackState='none';
-  }
- }catch(e){}
-}
-function onYouTubeIframeAPIReady(){
- playerReady=true;
-}
-window.onYouTubeIframeAPIReady=onYouTubeIframeAPIReady;
-function loadApi(){
- if(window.YT&&window.YT.Player){onYouTubeIframeAPIReady();return}
- if(!document.getElementById('yt-api')){
-  const s=document.createElement('script');s.id='yt-api';s.src='https://www.youtube.com/iframe_api';
-  document.head.appendChild(s);
- }
-}
-function play(){
- const id=getVideoId(input.value);
- if(!id||!/^[A-Za-z0-9_-]{11}$/.test(id)){
-  statusBox.textContent='올바른 유튜브 링크 또는 11자리 영상 ID를 입력해 주세요.';return;
- }
- currentId=id;currentTitle='YouTube 영상 '+id;
- clearMediaSession();
- playerBox.innerHTML='<div id="yt-player"></div>';
- loadApi();
- const wait=()=>{
-  if(!window.YT||!window.YT.Player){setTimeout(wait,150);return}
-  if(ytPlayer&&ytPlayer.destroy)try{ytPlayer.destroy()}catch(e){}
-  ytPlayer=new YT.Player('yt-player',{
-   width:'100%',height:'100%',videoId:id,
-   playerVars:{playsinline:1,rel:0,enablejsapi:1},
-   events:{
-    onReady:()=>{setMediaSession();statusBox.textContent='영상이 준비됐어요. 재생 후 잠금화면 컨트롤 지원 여부를 확인해 보세요.'},
-    onStateChange:onPlayerState,
-    onError:()=>{statusBox.textContent='이 영상은 외부 사이트 재생이 제한되었거나 사용할 수 없어요.'}
-   }
-  });
- };
- wait();
-}
-document.querySelector('#play').addEventListener('click',play);
-input.addEventListener('keydown',e=>{if(e.key==='Enter')play()});
-if('serviceWorker'in navigator&&location.protocol.startsWith('http')){
- navigator.serviceWorker.register('./sw.js').catch(()=>{});
-}
+const app=document.querySelector('#app');
+const API='https://www.googleapis.com/youtube/v3';
+const KEY='mytube.youtubeApiKey', HISTORY='mytube.history', PREFS='mytube.prefs';
+let view='home', items=[], currentVideo=null, shorts=[], shortsIndex=0, player=null, searchTerm='', channelId='', installPrompt=null;
+const getKey=()=>localStorage.getItem(KEY)||'';
+const readHistory=()=>JSON.parse(localStorage.getItem(HISTORY)||'[]');
+function escapeHtml(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function durationLabel(value=''){const n=Number(value);if(!n)return '';return new Intl.NumberFormat('ko-KR').format(n)+'회'}
+function durationSeconds(iso=''){const m=iso.match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/);return m?Number(m[1]||0)*3600+Number(m[2]||0)*60+Number(m[3]||0):0}
+function card(v){const id=v.id?.videoId||v.id;const sn=v.snippet||{};if(!id||!sn.title)return '';const thumb=sn.thumbnails?.medium?.url||sn.thumbnails?.high?.url||`https://i.ytimg.com/vi/${id}/hqdefault.jpg`;return `<article class="video-card" data-video="${escapeHtml(id)}"><img class="thumb" src="${escapeHtml(thumb)}" alt=""><div class="video-title">${escapeHtml(sn.title)}</div><div class="meta" data-channel="${escapeHtml(sn.channelId||'')}">${escapeHtml(sn.channelTitle||'YouTube')} · ${escapeHtml((v.statistics?.viewCount&&durationLabel(v.statistics.viewCount))||'')}</div></article>`}
+function renderCards(list){return list.length?`<div class="grid">${list.map(card).join('')}</div>`:`<div class="empty">표시할 영상이 없어요.</div>`}
+function setTab(tab){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab))}
+function setView(next){view=next;setTab(next);if(next==='home')renderHome();else if(next==='search')renderSearch();else if(next==='shorts')renderShorts();else if(next==='my-account')renderMore()}
+function apiNotice(){return getKey()?'':'<div class="notice">검색과 맞춤 추천을 사용하려면 설정에서 YouTube Data API 키를 추가해 주세요. 키 없이도 영상 링크 재생과 기록을 쓸 수 있어요.</div>'}
+async function api(path,params={}){if(!getKey())throw Error('설정에서 YouTube Data API 키를 추가해 주세요.');const url=new URL(API+'/'+path);Object.entries({...params,key:getKey()}).forEach(([k,v])=>url.searchParams.set(k,v));const res=await fetch(url);const data=await res.json();if(!res.ok)throw Error(data.error?.message||'YouTube API 요청에 실패했어요.');return data}
+function renderHome(){app.innerHTML=`<h1>오늘의 발견</h1><div class="searchbar"><input id="quickSearch" placeholder="보고 싶은 영상 검색" value="${escapeHtml(searchTerm)}"><button class="primary" id="quickGo">검색</button></div><div class="chips"><button class="chip active" data-feed="popular">인기 영상</button><button class="chip" data-feed="recommended">내 기록 기반</button><button class="chip" data-feed="music">음악</button><button class="chip" data-feed="gaming">게임</button></div>${apiNotice()}<div id="feedStatus" class="status"></div><div id="feed">${renderCards(items)}</div>`;document.querySelector('#quickGo').onclick=()=>runSearch(document.querySelector('#quickSearch').value);document.querySelector('#quickSearch').onkeydown=e=>{if(e.key==='Enter')runSearch(e.target.value)};document.querySelectorAll('[data-feed]').forEach(b=>b.onclick=()=>loadFeed(b.dataset.feed,b));if(!items.length)loadFeed('popular')}
+async function loadFeed(kind,button){document.querySelectorAll('[data-feed]').forEach(b=>b.classList.toggle('active',b===button));const status=document.querySelector('#feedStatus');if(!status)return;status.textContent='영상을 불러오는 중…';try{let result;if(kind==='recommended'){const hist=readHistory();if(!hist.length)throw Error('시청 기록이 쌓이면 관련 영상 추천을 보여드려요.');const terms=hist.slice(0,4).map(x=>x.title.split(/[|–—:]/)[0].trim()).filter(Boolean);const data=await api('search',{part:'snippet',type:'video',maxResults:'18',q:terms.join(' ')});result=data.items||[]}else if(kind==='popular'){const data=await api('videos',{part:'snippet,statistics',chart:'mostPopular',regionCode:'KR',maxResults:'18'});result=data.items||[]}else{const q=kind==='music'?'인기 음악':'인기 게임';const data=await api('search',{part:'snippet',type:'video',maxResults:'18',q,videoEmbeddable:'true'});result=data.items||[]}items=result;status.textContent='';document.querySelector('#feed').innerHTML=renderCards(items)}catch(e){items=[];status.textContent=e.message;document.querySelector('#feed').innerHTML=readHistory().length?renderCards(readHistory()):''}}
+function renderSearch(){app.innerHTML=`<h1>검색</h1><div class="searchbar"><input id="query" autofocus placeholder="영상 제목이나 주제를 검색하세요" value="${escapeHtml(searchTerm)}"><button class="primary" id="searchGo">찾기</button></div>${apiNotice()}<div id="searchStatus" class="status">검색어를 입력해 주세요.</div><section id="exact"></section><h2 id="similarHeading" class="hidden">비슷한 영상</h2><div id="similar"></div>`;const input=document.querySelector('#query');document.querySelector('#searchGo').onclick=()=>runSearch(input.value);input.onkeydown=e=>{if(e.key==='Enter')runSearch(input.value)}}
+async function runSearch(q){searchTerm=q.trim();if(!searchTerm)return;setTab('search');view='search';renderSearch();document.querySelector('#searchStatus').textContent='검색 중…';try{const data=await api('search',{part:'snippet',type:'video',maxResults:'25',q:searchTerm,videoEmbeddable:'true',safeSearch:'moderate'});const list=data.items||[];const key=searchTerm.toLocaleLowerCase();const exact=list.filter(v=>v.snippet.title.toLocaleLowerCase().includes(key));const similar=list.filter(v=>!exact.includes(v));document.querySelector('#searchStatus').textContent=list.length?`${list.length}개 결과`:'검색 결과가 없어요.';document.querySelector('#exact').innerHTML=exact.length?`<h2>정확히 일치하는 결과</h2>${renderCards(exact)}`:'';document.querySelector('#similarHeading').classList.toggle('hidden',!similar.length);document.querySelector('#similar').innerHTML=renderCards(similar)}catch(e){document.querySelector('#searchStatus').textContent=e.message}}
+function extractId(raw){raw=raw.trim();if(/^[\w-]{11}$/.test(raw))return raw;try{const u=new URL(raw),h=u.hostname.replace(/^www\./,'');if(h==='youtu.be')return u.pathname.split('/').filter(Boolean)[0];if(['youtube.com','m.youtube.com','music.youtube.com'].includes(h)){if(u.pathname==='/watch')return u.searchParams.get('v');return u.pathname.split('/').filter(Boolean).slice(1,2)[0]}}catch{}return null}
+function renderPlayer(v){currentVideo=v;const sn=v.snippet||{};const id=v.id?.videoId||v.id;const title=sn.title||'YouTube 영상';const thumb=sn.thumbnails?.medium?.url||'';view='player';setTab('');app.innerHTML=`<div class="player-wrap"><button class="action back" id="back">← 돌아가기</button><div class="player" id="player"></div><div class="now-title">${escapeHtml(title)}</div><div class="row"><button class="action" id="channelLink">${escapeHtml(sn.channelTitle||'채널 정보')}</button><span class="meta">공식 YouTube 플레이어</span></div><div id="playStatus" class="status">YouTube 플레이어를 불러오는 중…</div></div>`;document.querySelector('#back').onclick=()=>setView('home');document.querySelector('#channelLink').onclick=()=>sn.channelId?openChannel(sn.channelId):null;const history=readHistory().filter(x=>x.id!==id);history.unshift({id,title,channel:sn.channelTitle||'',channelId:sn.channelId||'',thumb,watchedAt:Date.now()});localStorage.setItem(HISTORY,JSON.stringify(history.slice(0,100)));loadVideo(id)}
+function loadVideo(id){const create=()=>{player=new YT.Player('player',{videoId:id,width:'100%',height:'100%',playerVars:{playsinline:1,rel:0,origin:location.origin},events:{onReady:()=>{const s=document.querySelector('#playStatus');if(s)s.textContent='영상이 준비됐어요. 재생·전체 화면은 플레이어에서 이용할 수 있어요.'},onError:()=>{const s=document.querySelector('#playStatus');if(s)s.textContent='이 영상은 재생할 수 없거나 삽입이 제한되어 있어요.'},onStateChange:e=>{if('mediaSession'in navigator){try{navigator.mediaSession.playbackState=e.data===YT.PlayerState.PLAYING?'playing':e.data===YT.PlayerState.PAUSED?'paused':'none';navigator.mediaSession.metadata=new MediaMetadata({title:currentVideo?.snippet?.title||'MyTube',artist:currentVideo?.snippet?.channelTitle||'YouTube'});navigator.mediaSession.setActionHandler('play',()=>player.playVideo());navigator.mediaSession.setActionHandler('pause',()=>player.pauseVideo())}catch{}}}}})};if(window.YT?.Player)create();else{window.onYouTubeIframeAPIReady=create;if(!document.querySelector('#yt-api')){const s=document.createElement('script');s.id='yt-api';s.src='https://www.youtube.com/iframe_api';document.head.append(s)}}}
+async function openChannel(id){channelId=id;view='channel';setTab('');app.innerHTML='<button class="action back" id="channelBack">← 돌아가기</button><div class="status">채널을 불러오는 중…</div>';document.querySelector('#channelBack').onclick=()=>setView('home');try{const [ch,uploads]=await Promise.all([api('channels',{part:'snippet,statistics,contentDetails',id}),api('search',{part:'snippet',channelId:id,type:'video',order:'date',maxResults:'24'})]);const c=ch.items?.[0];if(!c)throw Error('채널을 찾지 못했어요.');app.innerHTML=`<button class="action back" id="channelBack">← 돌아가기</button><div class="channel-head"><img src="${escapeHtml(c.snippet.thumbnails?.high?.url||'')}" alt=""><div><h1>${escapeHtml(c.snippet.title)}</h1><div class="meta">구독자 ${durationLabel(c.statistics?.subscriberCount||'0')} · 영상 ${durationLabel(c.statistics?.videoCount||'0')}</div></div></div><p class="small">${escapeHtml(c.snippet.description||'')}</p><h2>최근 업로드</h2>${renderCards(uploads.items||[])}`;document.querySelector('#channelBack').onclick=()=>setView('home')}catch(e){app.innerHTML=`<button class="action back" id="channelBack">← 돌아가기</button><div class="notice">${escapeHtml(e.message)}</div>`;document.querySelector('#channelBack').onclick=()=>setView('home')}}
+function renderShorts(){const ids=shorts.map(x=>x.id?.videoId||x.id).filter(Boolean);app.innerHTML=`<h1>쇼츠</h1>${apiNotice()}<div id="shortStatus" class="status">${shorts.length?'':'쇼츠 영상을 불러오는 중…'}</div><div class="shorts-shell" id="shortPlayer"></div><div class="shorts-actions"><button class="action" id="prevShort">↑ 이전</button><button class="action" id="nextShort">↓ 다음</button></div><div id="shortTitle" class="now-title"></div>`;if(!ids.length){loadShorts();return}showShort()}
+async function loadShorts(){try{const d=await api('search',{part:'snippet',type:'video',maxResults:'25',q:'shorts 인기',videoDuration:'short',order:'date',safeSearch:'moderate'});shorts=d.items||[];shortsIndex=0;if(view==='shorts')renderShorts()}catch(e){const el=document.querySelector('#shortStatus');if(el)el.textContent=e.message}}
+function showShort(){const list=shorts.map(x=>x.id?.videoId||x.id).filter(Boolean);if(!list.length)return;shortsIndex=(shortsIndex+list.length)%list.length;const v=shorts[shortsIndex],id=list[shortsIndex];document.querySelector('#shortTitle').textContent=v.snippet.title;const box=document.querySelector('#shortPlayer');box.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?playsinline=1&rel=0" title="${escapeHtml(v.snippet.title)}" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture;web-share" allowfullscreen></iframe>`;document.querySelector('#prevShort').onclick=()=>{shortsIndex--;showShort()};document.querySelector('#nextShort').onclick=()=>{shortsIndex++;showShort()};box.ontouchstart=e=>box.dataset.touchY=e.touches[0].clientY;box.ontouchend=e=>{const dy=Number(box.dataset.touchY)-e.changedTouches[0].clientY;if(Math.abs(dy)>55){shortsIndex+=dy>0?1:-1;showShort()}}}
+function renderMore(){app.innerHTML=`<h1>내 계정</h1><div class="list"><button class="action" data-more-view="history">◷　시청 기록</button><button class="action" data-more-view="settings">⚙　설정</button><button class="action" data-more-view="about">ⓘ　앱 정보</button></div><div id="moreContent" class="surface hidden"></div>`;document.querySelectorAll('[data-more-view]').forEach(b=>b.onclick=()=>showMore(b.dataset.moreView))}
+const installMenu=document.querySelector('#installMenu');
+const installButton=document.querySelector('#installApp');
+const installHelp=document.querySelector('#installHelp');
+const installToggle=document.querySelector('[data-install-toggle]');
+function isAppInstalled(){return window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}
+function updateInstallHelp(){if(isAppInstalled()){installButton.textContent='마이튜브 설치됨';installButton.disabled=true;installHelp.textContent='홈 화면에서 마이튜브를 열 수 있어요.';return}installButton.textContent=installPrompt?'마이튜브 설치':'설치 방법 보기';installButton.disabled=false;if(installPrompt)installHelp.textContent='설치 버튼을 누르면 브라우저 확인 창이 열려요.';else if(/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1))installHelp.textContent='Safari의 공유 버튼을 누른 뒤 ‘홈 화면에 추가’를 선택하세요.';else installHelp.textContent='Chrome 메뉴(⋮)에서 ‘앱 설치’ 또는 ‘홈 화면에 추가’를 선택하세요. HTTPS 주소에서 설치할 수 있어요.'}
+window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;updateInstallHelp()});
+window.addEventListener('appinstalled',()=>{installPrompt=null;updateInstallHelp()});
+installToggle.onclick=()=>{const open=installMenu.classList.toggle('hidden')===false;installToggle.setAttribute('aria-expanded',String(open));if(open)updateInstallHelp()};
+document.addEventListener('click',event=>{if(!event.target.closest('.head-actions')){installMenu.classList.add('hidden');installToggle.setAttribute('aria-expanded','false')}});
+installButton.onclick=async()=>{if(isAppInstalled()){updateInstallHelp();return}if(!installPrompt){updateInstallHelp();return}const prompt=installPrompt;installPrompt=null;installMenu.classList.add('hidden');installToggle.setAttribute('aria-expanded','false');await prompt.prompt();const choice=await prompt.userChoice;if(choice.outcome==='accepted'){installButton.textContent='설치 진행 중';installButton.disabled=true;installHelp.textContent='브라우저에서 설치를 완료해 주세요.'}else{installButton.textContent='설치 방법 보기';installButton.disabled=false;installHelp.textContent='설치를 취소했어요. 다시 설치할 수 있어요.'}};
+function showMore(which){const el=document.querySelector('#moreContent');el.classList.remove('hidden');if(which==='settings'){el.innerHTML=`<h2>설정</h2><div class="setting-row"><label for="apiKey">YouTube Data API 키</label><input class="setting-input" id="apiKey" type="password" autocomplete="off" placeholder="API 키를 입력하세요" value="${escapeHtml(getKey())}"><p class="small">키는 이 브라우저의 기기에만 저장됩니다. 웹 공개 앱에서는 키를 완전히 비밀로 보호할 수 없으므로 Google Cloud에서 API 제한과 웹사이트 리퍼러 제한을 설정하세요. API 키는 Google Cloud Console에서 발급받아 주세요.</p><button class="primary" id="saveKey">저장</button> <button class="action" id="removeKey">키 삭제</button></div><p class="small">검색·인기 영상·채널 정보를 불러오려면 API 키와 사용 가능한 YouTube Data API v3 할당량이 필요합니다.</p>`;document.querySelector('#saveKey').onclick=()=>{localStorage.setItem(KEY,document.querySelector('#apiKey').value.trim());el.insertAdjacentHTML('beforeend','<p class="status">설정을 저장했어요.</p>')};document.querySelector('#removeKey').onclick=()=>{localStorage.removeItem(KEY);document.querySelector('#apiKey').value=''}}else if(which==='history'){const h=readHistory();el.innerHTML=`<div class="row"><h2>시청 기록</h2><button class="action danger" id="clearHistory">기록 지우기</button></div><div class="list">${h.length?h.map(x=>`<article class="history-item" data-history="${escapeHtml(x.id)}"><img src="${escapeHtml(x.thumb||`https://i.ytimg.com/vi/${x.id}/hqdefault.jpg`)}" alt=""><div><div class="video-title">${escapeHtml(x.title)}</div><div class="meta">${escapeHtml(x.channel)}</div></div></article>`).join(''):'<p class="small">아직 시청 기록이 없어요.</p>'}</div>`;document.querySelector('#clearHistory').onclick=()=>{localStorage.removeItem(HISTORY);showMore('history')};document.querySelectorAll('[data-history]').forEach(item=>item.onclick=()=>renderPlayer({id:item.dataset.history,snippet:{title:h.find(v=>v.id===item.dataset.history)?.title,channelTitle:h.find(v=>v.id===item.dataset.history)?.channel}}))}else el.innerHTML='<h2>MyTube</h2><p>공식 YouTube 임베드 플레이어로 영상을 재생하고 브라우저에 시청 기록을 저장하는 앱입니다.</p><p class="small">검색 결과·인기 목록·채널 정보는 YouTube Data API v3를 사용합니다. 전체 화면은 YouTube 플레이어에서 제공하는 전체 화면으로 동작합니다. 백그라운드 재생과 잠금 화면 제어는 기기·브라우저·YouTube가 허용할 때만 가능하며 보장되지 않습니다.</p>'}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>setView(b.dataset.tab));document.querySelector('[data-home]').onclick=()=>setView('home');document.querySelector('[data-search]').onclick=()=>setView('search');app.addEventListener('click',e=>{const channel=e.target.closest('[data-channel]');if(channel?.dataset.channel){e.stopPropagation();openChannel(channel.dataset.channel);return}const c=e.target.closest('[data-video]');if(c){const id=c.dataset.video;const v=[...items,...shorts].find(x=>(x.id?.videoId||x.id)===id)||{id,snippet:{title:'YouTube 영상',channelTitle:'YouTube'}};renderPlayer(v)}});
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+updateInstallHelp();
+setView('home');
 </script>
 </body>
 </html>
